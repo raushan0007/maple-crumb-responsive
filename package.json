@@ -1,0 +1,13 @@
+{
+  "name": "maple-crumb-responsive",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A laptop-only bakery site and a Screen Console, for learning responsive design.",
+  "scripts": {
+    "start": "node tools/server.js",
+    "status": "node tools/status.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

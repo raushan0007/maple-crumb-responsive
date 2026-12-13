@@ -1,0 +1,20 @@
+{
+  "phoneLinks": {
+    "Home": "menu",
+    "Our Menu": "visible",
+    "Our Story": "menu",
+    "Visit Us": "visible",
+    "Order Online": "visible",
+    "Gift Cards": "visible"
+  },
+  "visibleLinksPosition": "bottom",
+  "breakpoint": 1024,
+  "menuCard": {
+    "Description": "tap",
+    "Allergens": "card",
+    "Size": "tap",
+    "Price": "card",
+    "Baked on": "tap"
+  },
+  "why": "About 7 in 10 visits are on phones, and Our Menu (38%), Visit Us (27%) and Order Online (21%) are what phone visitors open, so those stay in a bottom bar within thumb reach, with Gift Cards because most gift cards are bought on phones. Home and Our Story go in the menu. Phone visitors mostly check prices and allergens, so those are on the card and the rest sits behind Details. 1024px is where the full row with the logo fits comfortably; tablets get the phone navigation."
+}
