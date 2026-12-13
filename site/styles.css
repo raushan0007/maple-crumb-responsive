@@ -1,0 +1,132 @@
+/* Maple & Crumb: rebuilt mobile-first so the same pages work on a phone, a tablet and a laptop.
+   Phone and tablet styles come first. The full laptop layout starts at the 1024px breakpoint. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, serif; font-size: 18px; line-height: 1.5; color: #3b2a20; background: #fdf8f1; padding-bottom: 76px; }
+a { color: #8a4b1f; }
+img { max-width: 100%; height: auto; }
+.wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Header: phone navigation (below 1024px) ---------- */
+header { background: #fff; border-bottom: 1px solid #e8dccb; position: sticky; top: 0; z-index: 10; }
+header .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; flex-wrap: wrap; }
+.burger { width: 44px; height: 44px; display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border: 1px solid #e8dccb; border-radius: 8px; background: #fff; cursor: pointer; padding: 0; }
+.burger span { display: block; width: 20px; height: 2px; background: #3b2a20; border-radius: 1px; }
+.brand { display: flex; align-items: center; min-height: 48px; }
+header img.logo { display: block; width: 200px; height: auto; }
+
+/* The full list of links is the ☰ drawer on phones. Links that already sit in the bottom bar are not repeated. */
+nav.main { display: none; width: 100%; padding: 4px 0 12px; }
+body.nav-open nav.main { display: block; }
+nav.main a { display: flex; align-items: center; min-height: 48px; text-decoration: none; font-size: 17px; color: #3b2a20; border-top: 1px solid #f1e7d8; }
+nav.main a.in-bar, nav.main .sub, nav.main .dropdown { display: none; }
+
+/* Always-visible links: a bar at the bottom of the screen, within thumb reach */
+nav.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: #fff; border-top: 1px solid #e8dccb; box-shadow: 0 -2px 10px rgba(59, 42, 32, 0.08); }
+nav.bar a { flex: 1 1 0; min-width: 0; min-height: 56px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px; font-size: 14px; line-height: 1.2; text-decoration: none; color: #3b2a20; }
+nav.bar a + a { border-left: 1px solid #f1e7d8; }
+nav.bar a.order { background: #8a4b1f; color: #fff; }
+
+/* ---------- Home ---------- */
+.hero { display: flex; flex-direction: column; gap: 20px; max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.hero img { width: 100%; height: auto; border-radius: 12px; }
+.hero h1 { font-size: 36px; line-height: 1.1; margin: 0 0 12px; }
+.hero p { max-width: 440px; }
+.button { display: inline-flex; align-items: center; min-height: 48px; background: #8a4b1f; color: #fff; text-decoration: none; padding: 8px 20px; border-radius: 6px; font-size: 16px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto 40px; padding: 0 16px; }
+.card { background: #fff; border: 1px solid #e8dccb; border-radius: 10px; padding: 20px; }
+.card h3 { margin-top: 0; }
+
+h1.page { font-size: 32px; margin: 28px 0 12px; }
+p.intro { max-width: 700px; }
+
+/* ---------- Menu: a card per item on phones and tablets ---------- */
+table.menu { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+table.menu td.more { display: none; }
+@media (max-width: 1023.98px) {
+  table.menu, table.menu tbody, table.menu tr, table.menu td, table.menu th { display: block; }
+  table.menu thead { display: none; }
+  table.menu tr.group th { font-size: 22px; padding: 18px 0 8px; text-align: left; }
+  table.menu tr[data-item] { background: #fff; border: 1px solid #e8dccb; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  table.menu td { padding: 2px 0; font-size: 16px; }
+  table.menu td[data-field="Item"] { font-weight: bold; font-size: 18px; }
+  table.menu td[data-field="Price"] { font-weight: bold; color: #8a4b1f; }
+  table.menu td[data-field]:not([data-field="Item"])::before { content: attr(data-field) ": "; color: #7a6a5a; font-size: 14px; }
+  /* Behind the Details button on phones: Description, Size and Baked on */
+  table.menu td[data-field="Description"], table.menu td[data-field="Size"], table.menu td[data-field="Baked on"] { display: none; }
+  table.menu tr.open td[data-field="Description"], table.menu tr.open td[data-field="Size"], table.menu tr.open td[data-field="Baked on"] { display: block; }
+  table.menu td.more { display: block; padding-top: 8px; }
+  table.menu tr.open td.more { order: 9; }
+  .details { min-height: 44px; min-width: 88px; padding: 8px 16px; font: inherit; font-size: 15px; background: #fff; color: #8a4b1f; border: 1px solid #cdb99d; border-radius: 6px; cursor: pointer; }
+}
+
+/* ---------- Our Story, Visit Us ---------- */
+.about { display: flex; flex-direction: column; gap: 20px; max-width: 1100px; margin: 0 auto 40px; padding: 0 16px; }
+.about img { width: 100%; max-width: 480px; height: auto; border-radius: 12px; }
+
+.visit { display: flex; flex-direction: column; gap: 24px; margin-bottom: 40px; }
+.visit h2 { font-size: 24px; margin: 24px 0 8px; }
+table.hours { width: 100%; max-width: 420px; border-collapse: collapse; }
+table.hours td { padding: 6px 8px 6px 0; border-bottom: 1px solid #e8dccb; }
+img.map { width: 100%; max-width: 560px; height: auto; border-radius: 12px; border: 1px solid #e8dccb; }
+
+/* ---------- Order form: 16px text so iPhones don't zoom in ---------- */
+form { width: 100%; max-width: 520px; background: #fff; padding: 20px; border: 1px solid #e8dccb; border-radius: 10px; margin-bottom: 40px; }
+form label { display: block; font-size: 15px; margin-bottom: 4px; }
+form input, form textarea, form select { display: block; width: 100%; font-size: 16px; min-height: 44px; padding: 8px 10px; margin-bottom: 16px; border: 1px solid #cdb99d; border-radius: 4px; font-family: inherit; }
+form button { min-height: 48px; background: #8a4b1f; color: #fff; border: 0; padding: 10px 24px; font-size: 16px; border-radius: 6px; }
+
+/* ---------- Gift cards ---------- */
+.gift { width: 100%; max-width: 520px; background: #fff; padding: 20px; border: 1px solid #e8dccb; border-radius: 10px; margin-bottom: 40px; }
+.gift fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.gift legend { font-size: 15px; margin-bottom: 8px; }
+.amounts { display: flex; flex-wrap: wrap; gap: 10px; }
+.amounts label { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px; border: 1px solid #cdb99d; border-radius: 8px; font-size: 18px; cursor: pointer; }
+.amounts input { width: 20px; height: 20px; margin: 0; }
+
+/* ---------- Footer ---------- */
+footer { background: #3b2a20; color: #f4e9d8; padding: 32px 0; margin-top: 48px; font-size: 15px; }
+footer .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 32px; }
+footer strong { display: block; margin-bottom: 4px; }
+footer a { color: #f4e9d8; display: flex; align-items: center; min-height: 44px; }
+
+/* ---------- Laptop: the full row of links from the 1024px breakpoint up ---------- */
+@media (min-width: 1024px) {
+  body { padding-bottom: 0; }
+  .wrap { padding: 0 20px; }
+  nav.bar, .burger { display: none; }
+  header .wrap { height: 90px; flex-wrap: nowrap; justify-content: space-between; padding: 0 20px; }
+  header img.logo { width: 280px; }
+  nav.main, body.nav-open nav.main { display: flex; align-items: center; gap: 20px; width: auto; padding: 0; }
+  nav.main a, nav.main a.in-bar { display: inline; min-height: 0; border: 0; font-size: 15px; white-space: nowrap; }
+  nav.main .has-menu { position: relative; display: flex; align-items: center; gap: 2px; }
+  nav.main .sub { display: inline-block; border: 0; background: none; font-size: 12px; color: #8a4b1f; cursor: pointer; padding: 2px 4px; }
+  nav.main .dropdown { display: none; position: absolute; top: 26px; left: -16px; background: #fff; border: 1px solid #e8dccb; padding: 10px 16px; width: 150px; }
+  nav.main .dropdown a { display: block; padding: 3px 0; font-size: 14px; }
+  /* Opens on hover with a mouse, and on tap or keyboard focus too */
+  nav .has-menu:hover .dropdown, nav .has-menu:focus-within .dropdown, nav .has-menu.open .dropdown { display: block; }
+  nav.main .order { background: #8a4b1f; color: #fff; padding: 8px 18px; border-radius: 6px; }
+
+  .hero { flex-direction: row; align-items: center; gap: 40px; margin: 40px auto; padding: 0 20px; }
+  .hero > div { flex: 1 1 0; min-width: 0; }
+  .hero img { flex: 1 1 0; min-width: 0; max-width: 560px; }
+  .hero h1 { font-size: 54px; }
+  .cards { padding: 0 20px; gap: 30px; }
+  h1.page { font-size: 44px; margin: 40px 0 16px; }
+
+  table.menu { background: #fff; }
+  table.menu th, table.menu td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e8dccb; font-size: 16px; vertical-align: top; }
+  table.menu thead th { background: #f4e9d8; }
+  table.menu td[data-field="Item"] { width: 210px; font-weight: bold; }
+  table.menu td[data-field="Description"] { width: 300px; }
+  table.menu td[data-field="Price"] { white-space: nowrap; }
+  table.menu tr.group th { background: #fdf8f1; font-size: 20px; padding-top: 24px; }
+
+  .about { flex-direction: row; gap: 40px; padding: 0 20px; }
+  .about img { flex: 0 1 480px; min-width: 0; }
+  .about div { flex: 1 1 0; min-width: 0; }
+  .visit { flex-direction: row; gap: 48px; }
+  .visit > div { flex: 1 1 0; min-width: 0; }
+  .visit img.map { flex: 1 1 0; min-width: 0; }
+  footer .wrap { padding: 0 20px; }
+}
