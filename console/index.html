@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Console | Maple &amp; Crumb</title>
+<link rel="stylesheet" href="console.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span><div><strong>Screen Console</strong><span>Maple &amp; Crumb website</span></div></div>
+  <div class="badges" id="badges"></div>
+</header>
+<div class="banner" id="banner" hidden></div>
+
+<div class="layout">
+  <section class="stage">
+    <div class="toolbar">
+      <div class="seg" id="tabs">
+        <button data-tab="drag" class="on">Drag the width</button>
+        <button data-tab="three">Three screens</button>
+      </div>
+      <label class="pick">Page <select id="pageSelect"></select></label>
+      <div class="seg" id="sourceSeg" title="Compare with the site as it was when you started">
+        <button data-source="site" class="on">Your site now</button>
+        <button data-source="original">Original</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="outlineToggle" checked> Red outlines</label>
+      <a class="ext" id="openTab" target="_blank" rel="noopener">Open page in its own tab ↗</a>
+    </div>
+
+    <div id="dragView">
+      <div class="widthbar">
+        <div class="readout"><span id="widthNum">375</span><small>px</small><em id="widthKind">phone</em></div>
+        <div class="trackwrap">
+          <div class="zones" id="zones"></div>
+          <input type="range" id="widthRange" min="320" max="1440" step="1" value="375">
+          <div class="ticks"><span style="left:0%">320</span><span style="left:39.9%">768</span><span style="left:85.7%">1280</span><span style="left:100%">1440</span></div>
+        </div>
+        <div class="presets"><button data-w="375">Phone</button><button data-w="768">Tablet</button><button data-w="1280">Laptop</button></div>
+      </div>
+      <div class="zonekey"><span class="k red"></span> Red on the bar: widths where this page scrolls sideways or cuts something off <span class="k blue"></span> Your breakpoint</div>
+      <div class="viewport" id="dragViewport">
+        <div class="device" id="dragDevice">
+          <iframe id="dragFrame" title="The bakery site at the width you choose"></iframe>
+          <div class="handle" id="dragHandle" title="Drag to change the width"></div>
+        </div>
+      </div>
+      <details class="cutoff" id="cutoffBox"><summary id="cutoffSummary">What’s cut off at this width</summary><div id="cutoffList"></div></details>
+    </div>
+
+    <div id="threeView" hidden>
+      <div class="three" id="threeWrap">
+        <figure><figcaption>Phone · 375px</figcaption><div class="mini" data-w="375"><iframe title="Phone width"></iframe></div></figure>
+        <figure><figcaption>Tablet · 768px</figcaption><div class="mini" data-w="768"><iframe title="Tablet width"></iframe></div></figure>
+        <figure><figcaption>Laptop · 1280px</figcaption><div class="mini" data-w="1280"><iframe title="Laptop width"></iframe></div></figure>
+      </div>
+    </div>
+    <p class="legend"><span class="k red"></span> Cut off by the edge of the screen <span class="k orange"></span> Too small to tap or read on a touch screen</p>
+  </section>
+
+  <aside class="side">
+    <div class="next" id="next"></div>
+    <nav class="ptabs" id="ptabs" aria-label="Console panels">
+      <button data-p="rosa"><span class="pdot" id="rosaDot" hidden></span>Rosa</button>
+      <button data-p="design">Your design <span class="count" id="designCount"></span></button>
+      <button data-p="diag">DevTools <span class="count" id="diagCount"></span></button>
+      <button data-p="checks">Checks <span class="count" id="checkCount"></span></button>
+    </nav>
+    <div class="pbody">
+      <section class="panel" id="p-rosa" hidden>
+        <h2>Messages from Rosa, the owner</h2>
+        <div id="inbox"></div>
+      </section>
+
+      <section class="panel" id="p-design" hidden>
+        <h2>Your design</h2>
+        <p class="sub">A phone has far less room than a laptop, so something has to give. These decisions are yours: your agent builds exactly what you save here, and the console checks the site matches.</p>
+        <div id="designForm"></div>
+        <div id="designResults"></div>
+      </section>
+
+      <section class="panel" id="p-diag" hidden>
+        <h2>Diagnose one yourself in DevTools</h2>
+        <div id="diag"></div>
+      </section>
+
+      <section class="panel" id="p-checks" hidden>
+        <h2>Responsive checks</h2>
+        <div id="checksIntro"></div>
+        <div id="checks"></div>
+        <button class="ghost" id="rerun">Run the checks again</button>
+        <h3 class="histh">History</h3>
+        <div id="history"></div>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" hidden>
+  <span class="tdot"></span>
+  <div><strong>New message from Rosa</strong><span>She has a change request for the site.</span></div>
+  <button class="primary" id="toastOpen">Read it</button>
+</div>
+
+<iframe id="probe" title="Used by the console to run checks" aria-hidden="true" tabindex="-1"></iframe>
+<script src="console.js"></script>
+</body>
+</html>
