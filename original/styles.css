@@ -1,0 +1,58 @@
+/* Maple & Crumb: a small bakery site, built years ago for a laptop screen. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, serif; font-size: 18px; line-height: 1.5; color: #3b2a20; background: #fdf8f1; }
+a { color: #8a4b1f; }
+.wrap { width: 1100px; margin: 0 auto; }
+
+header { background: #fff; border-bottom: 1px solid #e8dccb; height: 90px; position: sticky; top: 0; z-index: 10; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 90px; }
+header img.logo { display: block; width: 320px; height: 60px; }
+nav { display: flex; align-items: center; gap: 32px; }
+nav a { text-decoration: none; font-size: 15px; color: #3b2a20; }
+nav .has-menu { position: relative; }
+nav .dropdown { display: none; position: absolute; top: 26px; left: -16px; background: #fff; border: 1px solid #e8dccb; padding: 10px 16px; width: 150px; }
+nav .dropdown a { display: block; padding: 3px 0; font-size: 14px; }
+nav .has-menu:hover .dropdown { display: block; }
+nav .order { background: #8a4b1f; color: #fff; padding: 8px 18px; border-radius: 6px; }
+
+.hero { display: flex; width: 1100px; margin: 40px auto; gap: 40px; align-items: center; }
+.hero img { width: 560px; height: 380px; border-radius: 12px; }
+.hero h1 { font-size: 54px; line-height: 1.1; margin: 0 0 16px; }
+.hero p { width: 440px; }
+.button { display: inline-block; background: #8a4b1f; color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-size: 15px; }
+
+.cards { display: flex; width: 1100px; margin: 0 auto 40px; gap: 30px; }
+.card { width: 346px; background: #fff; border: 1px solid #e8dccb; border-radius: 10px; padding: 24px; }
+.card h3 { margin-top: 0; }
+
+h1.page { font-size: 44px; margin: 40px 0 16px; }
+p.intro { width: 700px; }
+
+table.menu { width: 1060px; border-collapse: collapse; background: #fff; margin-bottom: 40px; }
+table.menu th, table.menu td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e8dccb; font-size: 16px; vertical-align: top; }
+table.menu thead th { background: #f4e9d8; }
+table.menu td[data-field="Item"] { width: 210px; font-weight: bold; }
+table.menu td[data-field="Description"] { width: 300px; }
+table.menu td[data-field="Price"] { white-space: nowrap; }
+table.menu tr.group th { background: #fdf8f1; font-size: 20px; padding-top: 24px; }
+
+.about { display: flex; gap: 40px; width: 1100px; margin: 0 auto 40px; }
+.about img { width: 480px; height: 320px; border-radius: 12px; }
+.about div { width: 580px; }
+
+.visit { display: flex; gap: 48px; margin-bottom: 40px; }
+.visit > div { width: 480px; }
+.visit h2 { font-size: 24px; margin: 24px 0 8px; }
+table.hours { width: 420px; border-collapse: collapse; }
+table.hours td { padding: 6px 0; border-bottom: 1px solid #e8dccb; }
+img.map { width: 560px; height: 400px; border-radius: 12px; border: 1px solid #e8dccb; }
+
+form { width: 520px; background: #fff; padding: 24px; border: 1px solid #e8dccb; border-radius: 10px; margin-bottom: 40px; }
+form label { display: block; font-size: 14px; margin-bottom: 4px; }
+form input, form textarea, form select { display: block; width: 100%; font-size: 13px; padding: 6px 8px; margin-bottom: 16px; border: 1px solid #cdb99d; border-radius: 4px; font-family: inherit; }
+form button { background: #8a4b1f; color: #fff; border: 0; padding: 8px 20px; font-size: 14px; border-radius: 6px; }
+
+footer { background: #3b2a20; color: #f4e9d8; padding: 40px 0; margin-top: 60px; font-size: 15px; }
+footer .wrap { display: flex; gap: 60px; }
+footer .col { width: 230px; }
+footer a { color: #f4e9d8; }
